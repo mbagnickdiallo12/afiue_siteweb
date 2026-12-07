@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronRight,
   ArrowUpRight,
@@ -14,14 +15,12 @@ import {
   Building2,
   Users,
   Landmark,
-  Target,
   ShieldCheck,
   Sparkles,
   Phone,
   Mail,
   Send,
   X,
-  Award,
   TrendingUp,
   Handshake,
   Compass,
@@ -64,6 +63,8 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   const [selectedType, setSelectedType] = useState<IrcProgramType | "all">("all");
   const [selectedDomain, setSelectedDomain] = useState<IrcDomainKey | "all">("all");
   const [detailProgram, setDetailProgram] = useState<IrcProgram | null>(null);
+  const [activePublicIndex, setActivePublicIndex] = useState(0);
+  const [activeEngagementIndex, setActiveEngagementIndex] = useState(0);
 
   // Form state
   const [requestType, setRequestType] = useState<IrcRequestType>("demande_offre");
@@ -159,46 +160,87 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   const engagements = [
     {
       number: "01",
+      tag: "Diagnostic & Sur-mesure",
       title: "Écoute & Co-construction",
       description:
-        "Écouter en profondeur le vrai besoin du client et co-construire une solution originale et adaptée, plutôt qu'une offre standard.",
+        "Écouter en profondeur le vrai besoin de votre organisation et co-construire une solution originale et adaptée, plutôt qu'une offre standard.",
+      image: "/images/executive/executive-leadership-session.jpg",
+      caption: "Cadrage stratégique et diagnostic précis des besoins",
     },
     {
       number: "02",
+      tag: "Rigueur Opérationnelle",
       title: "Exigence & Exécution",
       description:
-        "Viser une exécution impeccable à tous les niveaux. Ne rien laisser au hasard et tenir nos engagements avec exigence.",
+        "Viser une exécution impeccable à tous les niveaux. Ne rien laisser au hasard et tenir nos engagements avec des intervenants praticiens.",
+      image: "/images/entreprises/incubateur-workspace.jpg",
+      caption: "Animation terrain orientée cas pratiques et résultats",
     },
     {
       number: "03",
+      tag: "Confiance & Impact",
       title: "Transparence & Sérénité",
       description:
-        "Apporter transparence, clarté et sérénité à chaque étape, du diagnostic initial jusqu'au suivi post-formation.",
+        "Apporter transparence, clarté et sérénité à chaque étape, du montage des financements 3FPT / ONFP jusqu'au suivi post-formation.",
+      image: "/images/executive/executive-meeting.jpg",
+      caption: "Pilotage clair et évaluation mesurable des acquis",
     },
   ];
 
   const publics = [
     {
       icon: Building2,
+      dotColor: "bg-afi-red",
       title: "Directions Générales & DRH",
       desc: "Pilotage de la performance et développement durable des équipes.",
+      image: "/images/executive/executive-leadership-session.jpg",
+      kpiValue: "100%",
+      kpiLabel: "Programmes alignés sur vos enjeux stratégiques",
+      kpiBg: "bg-[#191D38] text-white",
     },
     {
       icon: Users,
+      dotColor: "bg-[#191D38]",
       title: "Responsables Formation",
       desc: "Ingénierie, planification et évaluation des actions de formation.",
+      image: "/images/formations/card-rh.jpg",
+      kpiValue: "3FPT & ONFP",
+      kpiLabel: "Appui complet au montage de vos financements",
+      kpiBg: "bg-afi-red text-white",
     },
     {
       icon: Landmark,
+      dotColor: "bg-emerald-600",
       title: "Administrations & Public",
       desc: "Modernisation des compétences et conformité des établissements publics.",
+      image: "/images/formations/card-juridique.jpg",
+      kpiValue: "+30 ans",
+      kpiLabel: "D'ancrage académique et institutionnel AFI-L'UE",
+      kpiBg: "bg-emerald-600 text-white",
     },
     {
       icon: Layers,
+      dotColor: "bg-amber-600",
       title: "Organisations & Institutions",
-      desc: "Structuration complète et financement des plans de formation.",
+      desc: "Structuration complète et pilotage annuel des plans de formation.",
+      image: "/images/entreprises/incubateur-workspace.jpg",
+      kpiValue: "24–48h",
+      kpiLabel: "Pour un premier cadrage dédié avec nos experts",
+      kpiBg: "bg-[#191D38] text-white",
     },
   ];
+
+  const activePublic = publics[activePublicIndex] || publics[0];
+  const activeEngagement = engagements[activeEngagementIndex] || engagements[0];
+
+  const focusCatalogByDomain = (domainKey: IrcDomainKey) => {
+    setSelectedDomain(domainKey);
+    setSelectedType("all");
+    const el = document.getElementById("catalogue");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <div className="bg-slate-50 min-h-screen text-slate-800 selection:bg-afi-red selection:text-white">
@@ -588,120 +630,292 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       </section>
 
       {/* =========================================================================
-          4. 6 DOMAINES D'EXPERTISE & PUBLICS CIBLES
+          4. 6 DOMAINES D'EXPERTISE (Style Éditorial avec Vignette Photo)
           ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16">
-        <div className="space-y-10">
-          <div className="max-w-2xl space-y-2">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
+        <div className="space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
               Champs d&apos;Intervention
             </span>
             <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
               6 domaines d&apos;expertise prioritaires
             </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Des thématiques opérationnelles adaptées aux réalités des entreprises et des administrations.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key, idx) => {
               const Icon = DOMAIN_ICONS[key];
               const domain = IRC_DOMAINS[key];
+              const domainImg =
+                IRC_DOMAIN_DEFAULT_IMAGES[key] || "/images/formations/card-rh.jpg";
               return (
-                <div
+                <button
                   key={key}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/90 space-y-3"
+                  type="button"
+                  onClick={() => focusCatalogByDomain(key)}
+                  className="group text-left bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6"
                 >
-                  <Icon className="w-5 h-5 text-afi-red" />
-                  <h3 className="font-heading font-bold text-base text-slate-900">
-                    {domain.label}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {domain.description}
-                  </p>
-                </div>
+                  {/* Haut : Icône + vignette photo arrondie */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex flex-col gap-2">
+                      <Icon className="w-5 h-5 text-afi-red group-hover:scale-110 transition-transform duration-300" />
+                      <span className="font-mono text-[11px] font-bold text-slate-400">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    <div className="relative w-32 sm:w-36 h-20 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 shadow-xs">
+                      <Image
+                        src={domainImg}
+                        alt={domain.label}
+                        fill
+                        sizes="160px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Bas : Titre + description + flèche */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors leading-snug">
+                        {domain.label}
+                      </h3>
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-afi-red shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {domain.description}
+                    </p>
+                  </div>
+                </button>
               );
             })}
           </div>
         </div>
 
-        {/* Publics prioritaires */}
-        <div className="bg-[#191D38] text-white rounded-3xl p-8 sm:p-12 space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
-              Publics Prioritaires
-            </span>
-            <h3 className="font-heading font-black text-2xl sm:text-3xl tracking-tight">
-              À qui s&apos;adresse l&apos;IRC ?
-            </h3>
+        {/* =========================================================================
+            4B. PUBLICS PRIORITAIRES (Layout Dynamique 2 Colonnes avec Photo & KPI)
+            ========================================================================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4">
+          {/* Colonne gauche : Titre + 4 cartes-pilules interactives */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-2.5">
+              <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+                Publics Prioritaires
+              </span>
+              <h3 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                Un partenaire dédié à chaque organisation.
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Sélectionnez votre profil pour découvrir comment l&apos;IRC accompagne concrètement vos équipes.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {publics.map((item, idx) => {
+                const isActive = idx === activePublicIndex;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActivePublicIndex(idx)}
+                    onMouseEnter={() => setActivePublicIndex(idx)}
+                    className={`w-full text-left flex items-center gap-4 px-5 py-4 rounded-2xl sm:rounded-full border transition-all duration-200 ${
+                      isActive
+                        ? "bg-white border-[#191D38] shadow-md translate-x-1"
+                        : "bg-white border-slate-200/80 hover:border-slate-300"
+                    }`}
+                  >
+                    <span
+                      className={`w-4 h-4 rounded-full shrink-0 ${item.dotColor}`}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="font-heading font-bold text-sm sm:text-base text-slate-900">
+                        {item.title}
+                      </div>
+                      <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-all ${
+                        isActive
+                          ? "text-afi-red translate-x-0.5"
+                          : "text-slate-300"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {publics.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div key={idx} className="space-y-2.5">
-                  <Icon className="w-5 h-5 text-afi-red" />
-                  <h4 className="font-heading font-bold text-sm text-white">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {item.desc}
-                  </p>
+          {/* Colonne droite : Grande photo éditoriale + Carte KPI flottante opaque */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative aspect-[4/3.8] rounded-3xl overflow-hidden bg-slate-900 shadow-xl">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePublic.title}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={activePublic.image}
+                    alt={activePublic.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/55 via-transparent to-transparent" />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Légende discrète en bas à gauche */}
+              <div className="absolute bottom-5 left-5 right-48 sm:right-56 z-10">
+                <p className="text-xs font-bold uppercase tracking-wider text-white">
+                  {activePublic.title}
+                </p>
+              </div>
+            </div>
+
+            {/* Carte KPI flottante 100% opaque (style WellBridge) */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`kpi-${activePublic.title}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25 }}
+                className={`absolute bottom-5 right-4 sm:-right-4 z-20 rounded-2xl p-5 shadow-2xl max-w-[210px] sm:max-w-[230px] ${activePublic.kpiBg}`}
+              >
+                <div className="font-heading font-black text-2xl sm:text-3xl tracking-tight leading-none">
+                  {activePublic.kpiValue}
                 </div>
-              );
-            })}
+                <p className="text-[11px] sm:text-xs font-medium opacity-90 mt-2 leading-snug">
+                  {activePublic.kpiLabel}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          5. MISSION, VISION & ENGAGEMENTS
+          5. MISSION, VISION & 3 ENGAGEMENTS INTERACTIFS (Style Meridian Steps)
           ========================================================================= */}
       <section className="bg-white border-y border-slate-200/80 py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-afi-red">
-                <Target className="w-4 h-4" />
-                <span>Notre Mission</span>
-              </div>
-              <p className="font-heading font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
-                Accompagner les organisations dans le développement durable des compétences de leurs équipes, par des formations adaptées et un appui structuré à l&apos;élaboration et au pilotage de leurs plans de formation.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#191D38]">
-                <Award className="w-4 h-4" />
-                <span>Notre Vision</span>
-              </div>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Être un partenaire de référence au Sénégal et à l&apos;international pour les organisations qui souhaitent professionnaliser leur politique de formation et renforcer concrètement les capacités de leurs collaborateurs.
-              </p>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {/* En-tête centré Mission & Vision */}
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+              Mission, Vision &amp; Engagements
+            </span>
+            <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+              Trois engagements pour transformer vos compétences en résultats.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Accompagner durablement les organisations par des formations adaptées et un appui structuré à l&apos;élaboration et au pilotage de leurs plans de formation.
+            </p>
           </div>
 
-          {/* 3 Engagements */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            {engagements.map((val) => (
-              <div
-                key={val.number}
-                className="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 space-y-3"
-              >
-                <span className="font-mono text-xs font-bold text-afi-red">
-                  {val.number}
-                </span>
-                <h4 className="font-heading font-bold text-base text-slate-900">
-                  {val.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {val.description}
-                </p>
+          {/* 2 colonnes : Photo éditoriale à gauche + 01/02/03 interactifs à droite */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Gauche : Visuel vivant synchronisé avec l'étape */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3.6] rounded-3xl overflow-hidden bg-slate-900 shadow-lg">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeEngagement.number}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activeEngagement.image}
+                      alt={activeEngagement.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="absolute bottom-4 left-4 right-4 z-10 bg-[#191D38] text-white rounded-2xl px-4 py-3">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-afi-red">
+                    {activeEngagement.tag}
+                  </div>
+                  <p className="text-xs font-semibold text-white mt-0.5">
+                    {activeEngagement.caption}
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
+
+            {/* Droite : Étapes 01 / 02 / 03 interactives */}
+            <div className="lg:col-span-7 space-y-4">
+              {engagements.map((val, idx) => {
+                const isActive = idx === activeEngagementIndex;
+                return (
+                  <button
+                    key={val.number}
+                    type="button"
+                    onClick={() => setActiveEngagementIndex(idx)}
+                    onMouseEnter={() => setActiveEngagementIndex(idx)}
+                    className={`w-full text-left flex items-start gap-5 sm:gap-7 p-5 sm:p-6 rounded-2xl border transition-all duration-200 ${
+                      isActive
+                        ? "bg-slate-50 border-slate-300 shadow-sm"
+                        : "bg-white border-transparent hover:border-slate-200"
+                    }`}
+                  >
+                    <span
+                      className={`font-heading font-black text-3xl sm:text-4xl leading-none shrink-0 transition-colors ${
+                        isActive ? "text-afi-red" : "text-slate-300"
+                      }`}
+                    >
+                      {val.number}
+                    </span>
+                    <div className="space-y-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        {val.tag}
+                      </span>
+                      <h4 className="font-heading font-bold text-base sm:text-lg text-slate-900">
+                        {val.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {val.description}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToForm("accompagnement_plan")}
+                  className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#191D38] hover:bg-afi-red text-white text-xs sm:text-sm font-bold tracking-wide transition-colors group"
+                >
+                  <span>Parler de votre plan de formation</span>
+                  <span className="w-8 h-8 rounded-full bg-white text-[#191D38] group-hover:text-afi-red flex items-center justify-center shrink-0 transition-colors">
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Partenaires & Dispositifs de financement */}
-          <div className="pt-8 border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="pt-10 border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-1 max-w-xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
                 <Handshake className="w-4 h-4 text-afi-red" />
@@ -712,7 +926,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-8">
+            <div className="flex flex-wrap items-center gap-8 sm:gap-10">
               <div className="flex flex-col">
                 <span className="font-heading font-black text-2xl text-slate-900 tracking-tight">
                   3FPT
@@ -750,7 +964,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Info */}
+          {/* Left Info avec visuel éditorial */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
@@ -764,7 +978,23 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               </p>
             </div>
 
-            <div className="space-y-3 pt-2 text-sm text-slate-700">
+            {/* Carte photo éditoriale chaleureuse */}
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 shadow-md">
+              <Image
+                src="/images/executive/executive-meeting.jpg"
+                alt="Équipe IRC — Accompagnement entreprises et administrations"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 text-xs font-semibold text-white">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Réponse dédiée sous 24 à 48h ouvrées par l&apos;équipe IRC</span>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-1 text-sm text-slate-700">
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                 className="flex items-center gap-3 hover:text-afi-red transition-colors"
@@ -783,11 +1013,6 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <MapPin className="w-4 h-4 text-afi-red shrink-0 mt-1" />
                 <span>{settings.address}</span>
               </div>
-            </div>
-
-            <div className="pt-4 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Réponse dédiée sous 24 à 48h ouvrées par l&apos;équipe IRC.</span>
             </div>
           </div>
 
