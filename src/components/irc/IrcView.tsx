@@ -6,6 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronRight,
+  ChevronDown,
   ArrowUpRight,
   ArrowRight,
   CheckCircle2,
@@ -1050,85 +1051,90 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 </div>
 
                 {requestType === "inscription_session" && (
-                  <select
-                    aria-label="Formation ou séminaire concerné"
-                    value={selectedProgramId}
-                    onChange={(e) => setSelectedProgramId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                  >
-                    <option value="">Formation / Séminaire concerné...</option>
-                    {programs.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.title} ({IRC_PROGRAM_TYPES[p.type]?.shortLabel})
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      aria-label="Formation ou séminaire concerné"
+                      value={selectedProgramId}
+                      onChange={(e) => setSelectedProgramId(e.target.value)}
+                      className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-[#191D38] ${
+                        selectedProgramId ? "text-slate-900" : "text-slate-400"
+                      }`}
+                    >
+                      <option value="">Formation / Séminaire concerné...</option>
+                      {programs.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.title} ({IRC_PROGRAM_TYPES[p.type]?.shortLabel})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <input
-                    type="text"
-                    required
-                    aria-label="Entreprise ou Organisation"
-                    value={organizationName}
-                    onChange={(e) => setOrganizationName(e.target.value)}
-                    placeholder="Entreprise / Organisation *"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
-                  <input
-                    type="text"
-                    required
-                    aria-label="Nom et Prénom"
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Nom & Prénom *"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
-                </div>
+                <input
+                  type="text"
+                  required
+                  aria-label="Entreprise ou Organisation"
+                  value={organizationName}
+                  onChange={(e) => setOrganizationName(e.target.value)}
+                  placeholder="Entreprise / Organisation *"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <input
-                    type="text"
-                    aria-label="Fonction ou Poste"
-                    value={contactRole}
-                    onChange={(e) => setContactRole(e.target.value)}
-                    placeholder="Fonction / Poste (ex: DRH, Responsable Formation)"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    aria-label="Téléphone"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Téléphone *"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
-                </div>
+                <input
+                  type="text"
+                  required
+                  aria-label="Nom et Prénom"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  placeholder="Nom & Prénom *"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <input
-                    type="email"
-                    required
-                    aria-label="E-mail professionnel"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="E-mail professionnel *"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
-                  <input
-                    type="text"
-                    aria-label="Effectif estimé"
-                    value={participantsCount}
-                    onChange={(e) => setParticipantsCount(e.target.value)}
-                    placeholder="Effectif estimé"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
-                  />
+                <input
+                  type="text"
+                  aria-label="Fonction ou Poste"
+                  value={contactRole}
+                  onChange={(e) => setContactRole(e.target.value)}
+                  placeholder="Fonction / Poste (ex: DRH, Responsable Formation)"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
+
+                <input
+                  type="tel"
+                  required
+                  aria-label="Téléphone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Téléphone *"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
+
+                <input
+                  type="email"
+                  required
+                  aria-label="E-mail professionnel"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="E-mail professionnel *"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
+
+                <input
+                  type="text"
+                  aria-label="Effectif estimé"
+                  value={participantsCount}
+                  onChange={(e) => setParticipantsCount(e.target.value)}
+                  placeholder="Effectif estimé (ex: 10 à 15 personnes)"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                />
+
+                <div className="relative">
                   <select
                     aria-label="Financement envisagé"
                     value={financingInterest}
                     onChange={(e) => setFinancingInterest(e.target.value)}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#191D38] ${
+                    className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#191D38] ${
                       financingInterest ? "text-slate-900" : "text-slate-400"
                     }`}
                   >
@@ -1138,6 +1144,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     <option value="Fonds propres">Fonds propres</option>
                     <option value="À définir ensemble">À définir ensemble</option>
                   </select>
+                  <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                 </div>
 
                 <textarea
@@ -1147,7 +1154,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Précisez votre besoin * (thématiques, période, objectifs ou contexte de votre plan de formation...)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38] resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38] resize-none"
                 />
 
                 {submitError && (
