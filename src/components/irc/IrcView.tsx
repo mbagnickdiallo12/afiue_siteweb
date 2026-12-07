@@ -650,46 +650,38 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key, idx) => {
               const Icon = DOMAIN_ICONS[key];
               const domain = IRC_DOMAINS[key];
-              const domainImg =
-                IRC_DOMAIN_DEFAULT_IMAGES[key] || "/images/formations/card-rh.jpg";
               return (
                 <button
                   key={key}
                   type="button"
                   onClick={() => focusCatalogByDomain(key)}
-                  className="group text-left bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6"
+                  className="group text-left bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#191D38] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6"
                 >
-                  {/* Haut : Icône + vignette photo arrondie */}
+                  {/* Haut : Grande icône mise en valeur (100% opaque) + numéro éditorial */}
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex flex-col gap-2">
-                      <Icon className="w-5 h-5 text-afi-red group-hover:scale-110 transition-transform duration-300" />
-                      <span className="font-mono text-[11px] font-bold text-slate-400">
-                        0{idx + 1}
-                      </span>
+                    <div className="w-14 h-14 rounded-2xl bg-[#191D38] group-hover:bg-afi-red text-white flex items-center justify-center shrink-0 shadow-md transition-all duration-300 group-hover:scale-105">
+                      <Icon className="w-7 h-7" />
                     </div>
 
-                    <div className="relative w-32 sm:w-36 h-20 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 shadow-xs">
-                      <Image
-                        src={domainImg}
-                        alt={domain.label}
-                        fill
-                        sizes="160px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                      />
+                    <div className="flex items-center gap-2">
+                      <span className="font-heading font-black text-2xl sm:text-3xl text-slate-200 group-hover:text-afi-red transition-colors leading-none">
+                        0{idx + 1}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-afi-red shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
 
-                  {/* Bas : Titre + description + flèche */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors leading-snug">
-                        {domain.label}
-                      </h3>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-afi-red shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
+                  {/* Bas : Titre + description + filet d'accent dynamique */}
+                  <div className="space-y-2.5">
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors leading-snug">
+                      {domain.label}
+                    </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {domain.description}
                     </p>
+                    <div className="pt-2">
+                      <span className="block h-0.5 w-8 group-hover:w-16 bg-afi-red rounded-full transition-all duration-300" />
+                    </div>
                   </div>
                 </button>
               );
