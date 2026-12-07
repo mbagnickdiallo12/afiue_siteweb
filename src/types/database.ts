@@ -567,6 +567,7 @@ export interface IrcProgram {
   location?: string | null;
   financing_eligible?: string | null;
   price_label?: string | null;
+  image_url?: string | null;
   brochure_url?: string | null;
   is_featured: boolean;
   is_active: boolean;

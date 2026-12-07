@@ -36,6 +36,7 @@ import {
   IRC_REQUEST_STATUSES,
   IRC_REQUEST_TYPES,
 } from "@/lib/data/irc-constants";
+import { FileUploadZone } from "./FileUploadZone";
 
 interface IrcAdminManagerProps {
   initialPrograms: IrcProgram[];
@@ -61,6 +62,7 @@ const EMPTY_PROGRAM_FORM = {
   location: "Dakar (Point E) / Intra-entreprise",
   financing_eligible: "Éligible 3FPT / ONFP",
   price_label: "Sur devis",
+  image_url: "",
   is_featured: false,
   is_active: true,
   order_index: 1,
@@ -157,6 +159,7 @@ export function IrcAdminManager({
       location: prog.location || "",
       financing_eligible: prog.financing_eligible || "",
       price_label: prog.price_label || "",
+      image_url: prog.image_url || "",
       is_featured: prog.is_featured,
       is_active: prog.is_active,
       order_index: prog.order_index,
@@ -187,6 +190,7 @@ export function IrcAdminManager({
       location: programForm.location.trim() || null,
       financing_eligible: programForm.financing_eligible.trim() || null,
       price_label: programForm.price_label.trim() || null,
+      image_url: programForm.image_url.trim() || null,
       is_featured: programForm.is_featured,
       is_active: programForm.is_active,
       order_index: Number(programForm.order_index) || 1,
@@ -1245,6 +1249,18 @@ export function IrcAdminManager({
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm text-slate-900"
                   />
                 </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <FileUploadZone
+                  label="Image de couverture (carte catalogue)"
+                  accept="image"
+                  value={programForm.image_url}
+                  onChange={(url) =>
+                    setProgramForm({ ...programForm, image_url: url })
+                  }
+                  helpText="Format paysage recommandé (16:10). Si laissé vide, une image métier par défaut est utilisée."
+                />
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-2">

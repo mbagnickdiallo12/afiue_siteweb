@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ChevronRight,
   ArrowUpRight,
@@ -9,9 +10,7 @@ import {
   CheckCircle2,
   BriefcaseBusiness,
   ClipboardList,
-  Clock,
   MapPin,
-  Calendar,
   Building2,
   Users,
   Landmark,
@@ -38,6 +37,7 @@ import {
 } from "@/types/database";
 import {
   IRC_DOMAINS,
+  IRC_DOMAIN_DEFAULT_IMAGES,
   IRC_FORMATS,
   IRC_PROGRAM_TYPES,
 } from "@/lib/data/irc-constants";
@@ -500,78 +500,88 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPrograms.map((program) => (
-                <article
-                  key={program.id}
-                  className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-slate-300 shadow-xs flex flex-col justify-between space-y-5 transition-colors"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-afi-red">
-                        {IRC_PROGRAM_TYPES[program.type]?.shortLabel || program.type}
-                      </span>
-                      {program.financing_eligible && (
-                        <span className="text-[10px] font-mono font-bold text-emerald-700">
-                          {program.financing_eligible}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 leading-snug">
-                        {program.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 font-medium">
-                        {IRC_DOMAINS[program.domain]?.shortLabel}
-                      </p>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                      {program.short_summary}
-                    </p>
-
-                    {/* Meta infos */}
-                    <div className="pt-2 space-y-1.5 text-xs text-slate-500">
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span>
-                          {program.duration} · {IRC_FORMATS[program.format]}
-                        </span>
+              {filteredPrograms.map((program) => {
+                const imageUrl =
+                  program.image_url ||
+                  IRC_DOMAIN_DEFAULT_IMAGES[program.domain] ||
+                  "/images/formations/card-rh.jpg";
+                return (
+                  <article
+                    key={program.id}
+                    className="group bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/80 hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full"
+                  >
+                    <div className="flex-1 flex flex-col">
+                      {/* Image de couverture épurée (style FormationCard) */}
+                      <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-slate-900 shrink-0">
+                        <Image
+                          src={imageUrl}
+                          alt={program.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-[#191D38]/25 to-transparent pointer-events-none" />
+                        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#0B0F19] text-white text-[10px] font-bold tracking-wider uppercase">
+                          {IRC_PROGRAM_TYPES[program.type]?.shortLabel ||
+                            program.type}
+                        </div>
                       </div>
-                      {program.next_date && (
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          <span>{program.next_date}</span>
-                        </div>
-                      )}
-                      {program.location && (
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          <span className="truncate">{program.location}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setDetailProgram(program)}
-                      className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
-                    >
-                      Détails &amp; objectifs
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollToForm("inscription_session", program)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-afi-red hover:text-red-700 transition-colors group"
-                    >
-                      <span>S&apos;inscrire</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                      {/* Infos principales simples */}
+                      <div className="pt-4 px-1 flex-1 flex flex-col">
+                        <h3 className="font-heading font-black text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors line-clamp-2 leading-snug mb-2">
+                          <button
+                            type="button"
+                            onClick={() => setDetailProgram(program)}
+                            className="text-left"
+                          >
+                            {program.title}
+                          </button>
+                        </h3>
+
+                        <div className="text-xs text-slate-500 font-medium flex items-center gap-1.5 mb-2.5 overflow-hidden">
+                          <span className="text-slate-700 font-semibold shrink-0">
+                            {program.duration}
+                          </span>
+                          <span className="text-slate-300 shrink-0">•</span>
+                          <span className="truncate">
+                            {IRC_FORMATS[program.format]}
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4">
+                          {program.short_summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Pied de carte aligné sur FormationCard */}
+                    <div className="pt-3.5 px-1 border-t border-slate-100 flex items-center justify-between gap-3 mt-auto shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setDetailProgram(program)}
+                        className="text-xs font-semibold text-slate-600 hover:text-afi-red inline-flex items-center gap-1 transition-colors"
+                      >
+                        <span>Détails</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          scrollToForm("inscription_session", program)
+                        }
+                        className="inline-flex items-center justify-between gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-afi-red hover:bg-[#191D38] text-white text-xs font-bold tracking-wide transition-all group/btn"
+                      >
+                        <span>S&apos;inscrire</span>
+                        <span className="w-7 h-7 rounded-full bg-white text-afi-red group-hover/btn:text-[#191D38] flex items-center justify-center shrink-0 transition-colors">
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        </span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>

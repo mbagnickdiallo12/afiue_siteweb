@@ -85,6 +85,17 @@ export const IRC_FORMATS: Record<IrcProgramFormat, string> = {
   hybride: "Hybride",
 };
 
+export const IRC_DOMAIN_DEFAULT_IMAGES: Record<IrcDomainKey, string> = {
+  management_leadership:
+    "/images/formations/master-strategie-manageriale-a-linternationale.jpg",
+  rh_competences:
+    "/images/formations/master-management-des-ressources-humaines.jpg",
+  commercial_client: "/images/formations/card-marketing.jpg",
+  efficacite_pro: "/images/formations/master-management-de-projet.jpg",
+  conformite_sectoriel: "/images/formations/card-juridique.jpg",
+  plan_formation: "/images/formations/card-rh.jpg",
+};
+
 export const IRC_REQUEST_TYPES: Record<
   IrcRequestType,
   { label: string; adminBadgeClass: string }
