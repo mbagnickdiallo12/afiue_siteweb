@@ -74,7 +74,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [participantsCount, setParticipantsCount] = useState("");
-  const [financingInterest, setFinancingInterest] = useState("3FPT");
+  const [financingInterest, setFinancingInterest] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -811,176 +811,138 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Motif selector */}
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Objet de votre demande
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {[
-                      {
-                        value: "demande_offre" as IrcRequestType,
-                        label: "Offre Formation",
-                      },
-                      {
-                        value: "accompagnement_plan" as IrcRequestType,
-                        label: "Plan de Formation",
-                      },
-                      {
-                        value: "inscription_session" as IrcRequestType,
-                        label: "Inscription Session",
-                      },
-                    ].map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setRequestType(opt.value)}
-                        className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all ${
-                          requestType === opt.value
-                            ? "bg-[#191D38] text-white border-[#191D38]"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    {
+                      value: "demande_offre" as IrcRequestType,
+                      label: "Offre Formation",
+                    },
+                    {
+                      value: "accompagnement_plan" as IrcRequestType,
+                      label: "Plan de Formation",
+                    },
+                    {
+                      value: "inscription_session" as IrcRequestType,
+                      label: "Inscription Session",
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setRequestType(opt.value)}
+                      className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                        requestType === opt.value
+                          ? "bg-[#191D38] text-white border-[#191D38]"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
 
                 {requestType === "inscription_session" && (
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Formation / Séminaire concerné
-                    </label>
-                    <select
-                      value={selectedProgramId}
-                      onChange={(e) => setSelectedProgramId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    >
-                      <option value="">Sélectionner un programme du catalogue...</option>
-                      {programs.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.title} ({IRC_PROGRAM_TYPES[p.type]?.shortLabel})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <select
+                    aria-label="Formation ou séminaire concerné"
+                    value={selectedProgramId}
+                    onChange={(e) => setSelectedProgramId(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
+                  >
+                    <option value="">Formation / Séminaire concerné...</option>
+                    {programs.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title} ({IRC_PROGRAM_TYPES[p.type]?.shortLabel})
+                      </option>
+                    ))}
+                  </select>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Entreprise / Organisation *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={organizationName}
-                      onChange={(e) => setOrganizationName(e.target.value)}
-                      placeholder="Nom de votre structure"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Nom &amp; Prénom *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={contactName}
-                      onChange={(e) => setContactName(e.target.value)}
-                      placeholder="Votre nom complet"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Fonction / Poste
-                    </label>
-                    <input
-                      type="text"
-                      value={contactRole}
-                      onChange={(e) => setContactRole(e.target.value)}
-                      placeholder="Ex: DRH, Responsable Formation"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Téléphone *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+221 77 000 00 00"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="space-y-1.5 sm:col-span-1">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      E-mail professionnel *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="nom@entreprise.sn"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Effectif estimé
-                    </label>
-                    <input
-                      type="text"
-                      value={participantsCount}
-                      onChange={(e) => setParticipantsCount(e.target.value)}
-                      placeholder="Ex: 10 à 15 pers."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Financement envisagé
-                    </label>
-                    <select
-                      value={financingInterest}
-                      onChange={(e) => setFinancingInterest(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38]"
-                    >
-                      <option value="3FPT">3FPT</option>
-                      <option value="ONFP">ONFP</option>
-                      <option value="Fonds propres">Fonds propres</option>
-                      <option value="À définir ensemble">À définir ensemble</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Précisez votre besoin *
-                  </label>
-                  <textarea
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <input
+                    type="text"
                     required
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Thématiques souhaitées, période envisagée, objectifs ou contexte de votre plan de formation..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#191D38] resize-none"
+                    aria-label="Entreprise ou Organisation"
+                    value={organizationName}
+                    onChange={(e) => setOrganizationName(e.target.value)}
+                    placeholder="Entreprise / Organisation *"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  />
+                  <input
+                    type="text"
+                    required
+                    aria-label="Nom et Prénom"
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Nom & Prénom *"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
                   />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <input
+                    type="text"
+                    aria-label="Fonction ou Poste"
+                    value={contactRole}
+                    onChange={(e) => setContactRole(e.target.value)}
+                    placeholder="Fonction / Poste (ex: DRH, Responsable Formation)"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    aria-label="Téléphone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Téléphone *"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <input
+                    type="email"
+                    required
+                    aria-label="E-mail professionnel"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="E-mail professionnel *"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  />
+                  <input
+                    type="text"
+                    aria-label="Effectif estimé"
+                    value={participantsCount}
+                    onChange={(e) => setParticipantsCount(e.target.value)}
+                    placeholder="Effectif estimé"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  />
+                  <select
+                    aria-label="Financement envisagé"
+                    value={financingInterest}
+                    onChange={(e) => setFinancingInterest(e.target.value)}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#191D38] ${
+                      financingInterest ? "text-slate-900" : "text-slate-400"
+                    }`}
+                  >
+                    <option value="">Financement envisagé</option>
+                    <option value="3FPT">3FPT</option>
+                    <option value="ONFP">ONFP</option>
+                    <option value="Fonds propres">Fonds propres</option>
+                    <option value="À définir ensemble">À définir ensemble</option>
+                  </select>
+                </div>
+
+                <textarea
+                  required
+                  rows={4}
+                  aria-label="Précisez votre besoin"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Précisez votre besoin * (thématiques, période, objectifs ou contexte de votre plan de formation...)"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38] resize-none"
+                />
 
                 {submitError && (
                   <p className="text-xs font-semibold text-afi-red">
