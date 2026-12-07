@@ -164,7 +164,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       title: "Écoute & Co-construction",
       description:
         "Écouter en profondeur le vrai besoin de votre organisation et co-construire une solution originale et adaptée, plutôt qu'une offre standard.",
-      image: "/images/executive/executive-leadership-session.jpg",
+      image: "/images/entreprises/carrieres-1.png",
       caption: "Cadrage stratégique et diagnostic précis des besoins",
     },
     {
@@ -173,7 +173,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       title: "Exigence & Exécution",
       description:
         "Viser une exécution impeccable à tous les niveaux. Ne rien laisser au hasard et tenir nos engagements avec des intervenants praticiens.",
-      image: "/images/entreprises/incubateur-workspace.jpg",
+      image: "/images/formations/card-audit.jpg",
       caption: "Animation terrain orientée cas pratiques et résultats",
     },
     {
@@ -182,7 +182,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       title: "Transparence & Sérénité",
       description:
         "Apporter transparence, clarté et sérénité à chaque étape, du montage des financements 3FPT / ONFP jusqu'au suivi post-formation.",
-      image: "/images/executive/executive-meeting.jpg",
+      image: "/images/entreprises/carrieres-3.png",
       caption: "Pilotage clair et évaluation mesurable des acquis",
     },
   ];
@@ -193,7 +193,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       dotColor: "bg-afi-red",
       title: "Directions Générales & DRH",
       desc: "Pilotage de la performance et développement durable des équipes.",
-      image: "/images/executive/executive-leadership-session.jpg",
+      image: "/images/formations/card-audit.jpg",
       kpiValue: "100%",
       kpiLabel: "Programmes alignés sur vos enjeux stratégiques",
       kpiBg: "bg-[#191D38] text-white",
@@ -213,7 +213,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       dotColor: "bg-emerald-600",
       title: "Administrations & Public",
       desc: "Modernisation des compétences et conformité des établissements publics.",
-      image: "/images/formations/card-juridique.jpg",
+      image: "/images/formations/master-strategie-manageriale-a-linternationale.jpg",
       kpiValue: "+30 ans",
       kpiLabel: "D'ancrage académique et institutionnel AFI-L'UE",
       kpiBg: "bg-emerald-600 text-white",
@@ -223,7 +223,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       dotColor: "bg-amber-600",
       title: "Organisations & Institutions",
       desc: "Structuration complète et pilotage annuel des plans de formation.",
-      image: "/images/entreprises/incubateur-workspace.jpg",
+      image: "/images/entreprises/carrieres-2.png",
       kpiValue: "24–48h",
       kpiLabel: "Pour un premier cadrage dédié avec nos experts",
       kpiBg: "bg-[#191D38] text-white",
@@ -973,11 +973,11 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             {/* Carte photo éditoriale chaleureuse */}
             <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 shadow-md">
               <Image
-                src="/images/executive/executive-meeting.jpg"
+                src="/images/formations/master-management-public-et-innovation-territoriale.jpg"
                 alt="Équipe IRC — Accompagnement entreprises et administrations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 text-xs font-semibold text-white">
