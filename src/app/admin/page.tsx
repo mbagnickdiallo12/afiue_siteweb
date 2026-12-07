@@ -17,26 +17,30 @@ import {
   Users,
   Bot,
   ExternalLink,
+  BriefcaseBusiness,
 } from "lucide-react";
 import { getAllFormationsAdmin } from "@/lib/services/formations.service";
 import { getAllTestimonialsAdmin } from "@/lib/services/testimonials.service";
 import { getAllArticlesAdmin } from "@/lib/services/articles.service";
 import { getCandidatures } from "@/lib/services/candidatures.service";
 import { getSiteSettings } from "@/lib/services/settings.service";
+import { getAllIrcRequestsAdmin } from "@/lib/services/irc.service";
 
 export default async function AdminDashboardPage() {
-  const [formations, testimonials, articles, candidatures, settings] =
+  const [formations, testimonials, articles, candidatures, settings, ircRequests] =
     await Promise.all([
       getAllFormationsAdmin(),
       getAllTestimonialsAdmin(),
       getAllArticlesAdmin(),
       getCandidatures(),
       getSiteSettings(),
+      getAllIrcRequestsAdmin(),
     ]);
 
   const licencesCount = formations.filter((f) => f.level === "licence").length;
   const mastersCount = formations.filter((f) => f.level === "master").length;
   const candidaturesEnAttente = candidatures.filter((c) => c.status === "soumis").length;
+  const ircNouvellesDemandes = ircRequests.filter((r) => r.status === "nouveau").length;
   const articlesPublies = articles.filter((a) => a.status === "published").length;
 
   const kpis = [
@@ -118,6 +122,19 @@ export default async function AdminDashboardPage() {
             {candidaturesEnAttente > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold font-mono">
                 {candidaturesEnAttente}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/admin/irc"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-950 hover:bg-slate-50 text-xs font-semibold shadow-2xs transition-all active:scale-95"
+          >
+            <BriefcaseBusiness className="w-3.5 h-3.5 text-afi-navy" />
+            <span>IRC &amp; Séminaires</span>
+            {ircNouvellesDemandes > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-afi-red text-white text-[10px] font-bold font-mono">
+                {ircNouvellesDemandes}
               </span>
             )}
           </Link>

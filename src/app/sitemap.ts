@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/domaines",
     "/admissions",
     "/executive-education",
+    "/executive-education/irc",
     "/universite",
     "/universite/vision-et-valeurs",
     "/universite/accreditations",

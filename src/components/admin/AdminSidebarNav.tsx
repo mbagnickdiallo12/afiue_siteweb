@@ -15,6 +15,7 @@ import {
   Handshake,
   Users,
   Settings,
+  BriefcaseBusiness,
 } from "lucide-react";
 
 interface MenuItem {
@@ -26,6 +27,7 @@ interface MenuItem {
 const MENU_ITEMS: MenuItem[] = [
   { label: "Vue d'ensemble", href: "/admin", icon: LayoutDashboard },
   { label: "Formations", href: "/admin/formations", icon: GraduationCap },
+  { label: "IRC & Séminaires", href: "/admin/irc", icon: BriefcaseBusiness },
   { label: "Candidatures", href: "/admin/candidatures", icon: FileCheck },
   { label: "Actualités & Blog", href: "/admin/articles", icon: Newspaper },
   { label: "Témoignages Alumni", href: "/admin/testimonials", icon: MessageSquareQuote },

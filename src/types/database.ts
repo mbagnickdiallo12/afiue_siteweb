@@ -530,3 +530,92 @@ export interface EventPopupConfig {
   slides: EventPopupSlide[];
 }
 
+// =========================================================================
+// IRC — INSTITUT INTERNATIONAL DE RENFORCEMENT DE CAPACITÉS
+// =========================================================================
+
+export type IrcProgramType =
+  | "formation_inter"
+  | "formation_intra"
+  | "seminaire"
+  | "atelier"
+  | "plan_formation";
+
+export type IrcProgramFormat = "presentiel" | "distanciel" | "hybride";
+
+export type IrcDomainKey =
+  | "management_leadership"
+  | "rh_competences"
+  | "commercial_client"
+  | "efficacite_pro"
+  | "conformite_sectoriel"
+  | "plan_formation";
+
+export interface IrcProgram {
+  id: string;
+  title: string;
+  slug: string;
+  type: IrcProgramType;
+  domain: IrcDomainKey;
+  short_summary: string;
+  description: string;
+  objectives: string[];
+  target_audience: string;
+  duration: string;
+  format: IrcProgramFormat;
+  next_date?: string | null;
+  location?: string | null;
+  financing_eligible?: string | null;
+  price_label?: string | null;
+  brochure_url?: string | null;
+  is_featured: boolean;
+  is_active: boolean;
+  order_index: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export type IrcRequestType =
+  | "demande_offre"
+  | "accompagnement_plan"
+  | "inscription_session"
+  | "contact_general";
+
+export type IrcRequestStatus = "nouveau" | "en_cours" | "traite" | "archive";
+
+export interface IrcRequest {
+  id: string;
+  request_type: IrcRequestType;
+  program_id?: string | null;
+  program_title?: string | null;
+  organization_name: string;
+  contact_name: string;
+  contact_role?: string | null;
+  email: string;
+  phone: string;
+  participants_count?: string | null;
+  financing_interest?: string | null;
+  message: string;
+  status: IrcRequestStatus;
+  admin_notes?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IrcStatItem {
+  value: string;
+  label: string;
+}
+
+export interface IrcSettings {
+  tagline: string;
+  intro_text: string;
+  email: string;
+  phone: string;
+  whatsapp?: string | null;
+  address: string;
+  linkedin_url?: string | null;
+  stats: IrcStatItem[];
+}
+
+

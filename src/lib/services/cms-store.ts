@@ -14,6 +14,9 @@ import {
   AdminUser,
   EventPopupConfig,
   EventPopupSlide,
+  IrcProgram,
+  IrcRequest,
+  IrcSettings,
 } from "@/types/database";
 import {
   ALL_FORMATIONS,
@@ -89,6 +92,9 @@ export interface CmsStoreData {
   grades_config?: GradeConfig[];
   pricing_grids_config?: PricingGridConfig[];
   event_popup?: EventPopupConfig;
+  irc_programs?: IrcProgram[];
+  irc_requests?: IrcRequest[];
+  irc_settings?: IrcSettings;
 }
 
 export const DEFAULT_EVENT_POPUP_CONFIG: EventPopupConfig = {

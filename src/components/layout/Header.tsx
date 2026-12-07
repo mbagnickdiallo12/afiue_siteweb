@@ -141,6 +141,19 @@ export function Header({ settings }: { settings?: SiteSettings }) {
     {
       label: "Executive Education",
       href: "/executive-education",
+      children: [
+        {
+          label: "Executive Education",
+          href: "/executive-education",
+          desc: "Formation continue, cours du soir, week-end & certificats CPS",
+        },
+        {
+          label: "IRC",
+          href: "/executive-education/irc",
+          desc: "Institut International de Renforcement de Capacités · Séminaires & Plans de formation",
+          badge: "IRC",
+        },
+      ],
     },
     { label: "Recherche", href: "/recherche" },
     { label: "Mobilité", href: "/mobilite" },
