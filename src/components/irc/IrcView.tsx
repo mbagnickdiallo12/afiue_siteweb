@@ -970,23 +970,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               </p>
             </div>
 
-            {/* Carte photo éditoriale chaleureuse */}
-            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 shadow-md">
-              <Image
-                src="/images/formations/master-management-public-et-innovation-territoriale.jpg"
-                alt="Équipe IRC — Accompagnement entreprises et administrations"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 text-xs font-semibold text-white">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Réponse dédiée sous 24 à 48h ouvrées par l&apos;équipe IRC</span>
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-1 text-sm text-slate-700">
+            <div className="space-y-3 pt-2 text-sm text-slate-700">
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                 className="flex items-center gap-3 hover:text-afi-red transition-colors"
@@ -1005,6 +989,11 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <MapPin className="w-4 h-4 text-afi-red shrink-0 mt-1" />
                 <span>{settings.address}</span>
               </div>
+            </div>
+
+            <div className="pt-2 flex items-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Réponse dédiée sous 24 à 48h ouvrées par l&apos;équipe IRC.</span>
             </div>
           </div>
 
