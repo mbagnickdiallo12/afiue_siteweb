@@ -1428,54 +1428,73 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
               {/* Corps défilant */}
               <div className="overflow-y-auto p-6 sm:p-8 space-y-6">
-                {/* Bandeau d'informations pratiques */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-slate-200/80">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Clock className="w-3.5 h-3.5 text-[#B02016]" />
-                      <span>Durée &amp; Format</span>
+                {/* Bandeau d'informations pratiques (Grille 2x2 structurée) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F4F5F7]">
+                    <div className="w-9 h-9 rounded-xl bg-[#2B3137] text-white flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4" />
                     </div>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900">
-                      {detailProgram.duration}
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      {IRC_FORMATS[detailProgram.format]}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Calendar className="w-3.5 h-3.5 text-[#B02016]" />
-                      <span>Calendrier</span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900">
-                      {detailProgram.next_date || "Sur demande"}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <MapPin className="w-3.5 h-3.5 text-[#B02016]" />
-                      <span>Lieu</span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900">
-                      {detailProgram.location || "Dakar / Intra"}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Award className="w-3.5 h-3.5 text-[#B02016]" />
-                      <span>Tarif &amp; Financement</span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900">
-                      {detailProgram.price_label || "Sur devis"}
-                    </p>
-                    {detailProgram.financing_eligible && (
-                      <p className="text-[11px] font-semibold text-[#495057]">
-                        {detailProgram.financing_eligible}
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Durée &amp; Format
+                      </div>
+                      <p className="text-sm font-bold text-[#1E2429] leading-snug mt-0.5">
+                        {detailProgram.duration}
                       </p>
-                    )}
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        {IRC_FORMATS[detailProgram.format]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F4F5F7]">
+                    <div className="w-9 h-9 rounded-xl bg-[#2B3137] text-white flex items-center justify-center shrink-0">
+                      <Calendar className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Calendrier
+                      </div>
+                      <p className="text-sm font-bold text-[#1E2429] leading-snug mt-0.5">
+                        {detailProgram.next_date || "Sur demande"}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Planning adaptable selon votre organisation
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F4F5F7]">
+                    <div className="w-9 h-9 rounded-xl bg-[#2B3137] text-white flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Lieu
+                      </div>
+                      <p className="text-sm font-bold text-[#1E2429] leading-snug mt-0.5">
+                        {detailProgram.location || "Dakar / Intra-entreprise"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F4F5F7]">
+                    <div className="w-9 h-9 rounded-xl bg-[#B02016] text-white flex items-center justify-center shrink-0">
+                      <Award className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Tarif &amp; Financement
+                      </div>
+                      <p className="text-sm font-bold text-[#1E2429] leading-snug mt-0.5">
+                        {detailProgram.price_label || "Sur devis"}
+                      </p>
+                      {detailProgram.financing_eligible && (
+                        <p className="text-xs font-semibold text-[#B02016] mt-0.5">
+                          {detailProgram.financing_eligible}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
 
