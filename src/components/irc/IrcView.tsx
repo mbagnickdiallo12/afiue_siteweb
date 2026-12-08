@@ -374,7 +374,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           </div>
 
           {/* Key Indicators Strip */}
-          <div className="pt-10 border-t border-white/20">
+          <div className="pt-10">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {settings.stats.map((stat, idx) => (
                 <div key={idx} className="space-y-1">
