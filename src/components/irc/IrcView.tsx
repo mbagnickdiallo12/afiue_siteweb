@@ -23,7 +23,6 @@ import {
   Send,
   X,
   TrendingUp,
-  Handshake,
   Compass,
   Scale,
   Layers,
@@ -908,41 +907,47 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             </div>
           </div>
 
-          {/* Partenaires & Dispositifs de financement */}
-          <div className="pt-10 border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-1 max-w-xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
-                <Handshake className="w-4 h-4 text-afi-red" />
-                <span>Dispositifs de Financement &amp; Partenaires</span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Nous articulons vos plans de formation avec les mécanismes de financement nationaux pour optimiser votre budget formation.
-              </p>
-            </div>
+          {/* Partenaires & Dispositifs de financement (style bandeau centré sans carousel) */}
+          <div className="pt-12 border-t border-slate-200/80 space-y-7 select-none">
+            <p className="text-center text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+              Dispositifs de financement &amp; partenaires
+            </p>
 
-            <div className="flex flex-wrap items-center gap-8 sm:gap-10">
-              <div className="flex flex-col">
-                <span className="font-heading font-black text-2xl text-slate-900 tracking-tight">
+            <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-16 lg:gap-24">
+              {/* 3FPT | SÉNÉGAL */}
+              <div
+                className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-default whitespace-nowrap"
+                title="Fonds de Financement de la Formation Professionnelle et Technique"
+              >
+                <span className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 tracking-wider uppercase">
                   3FPT
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Fonds de Financement
+                <span className="text-[10px] font-semibold tracking-widest text-slate-500 uppercase border-l border-slate-300 pl-2">
+                  Sénégal
                 </span>
               </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-black text-2xl text-slate-900 tracking-tight">
+
+              {/* ONFP */}
+              <div
+                className="flex items-center opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-default whitespace-nowrap"
+                title="Office National de Formation Professionnelle"
+              >
+                <span className="font-heading font-black text-xl sm:text-2xl text-slate-900 tracking-tight">
                   ONFP
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Formation Professionnelle
-                </span>
               </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-black text-2xl text-[#191D38] tracking-tight">
+
+              {/* AFI-L'UE · 1993 */}
+              <div
+                className="flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-default whitespace-nowrap"
+                title="AFI-L'Université de l'Entreprise"
+              >
+                <span className="font-heading font-black text-xl sm:text-2xl text-slate-900 tracking-tight">
                   AFI-L&apos;UE
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Excellence depuis 1993
+                <span className="text-slate-400 font-bold text-lg sm:text-xl">·</span>
+                <span className="font-heading font-bold text-base sm:text-lg text-slate-700 tracking-wide">
+                  1993
                 </span>
               </div>
             </div>
