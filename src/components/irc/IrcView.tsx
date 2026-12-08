@@ -45,7 +45,7 @@ import {
   IRC_FORMATS,
   IRC_PROGRAM_TYPES,
 } from "@/lib/data/irc-constants";
-import { SonarGrid } from "@/components/ui/sonar-grid";
+import KineticGrid from "@/components/ui/kinetic-grid";
 
 interface IrcViewProps {
   programs: IrcProgram[];
@@ -297,25 +297,17 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   return (
     <div className="bg-[#F4F5F7] min-h-screen text-[#2B3137] selection:bg-[#B02016] selection:text-white">
       {/* =========================================================================
-          1. HERO INSTITUTIONNEL IRC (Fond Rouge IRC + SonarGrid Interactif)
+          1. HERO INSTITUTIONNEL IRC (Fond Rouge IRC + KineticGrid sans dots)
           ========================================================================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#7A130C] via-[#9E1B12] to-[#B02016] text-white">
-        <SonarGrid
-          color="#FFFFFF"
-          spacing={26}
-          dotRadius={1.45}
-          baseOpacity={0.22}
-          pingEvery={2.6}
-          speed={250}
-          ringWidth={95}
-          amplitude={2.2}
-          interactive={true}
-          seedPing={true}
-          pingArea={[0.2, 0.18, 0.82, 0.82]}
+        <KineticGrid
+          globalColor="irc"
+          showDots={false}
+          showNodes={false}
           className="pt-32 sm:pt-40 pb-16 sm:pb-20"
         >
-          <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-black/15 blur-3xl pointer-events-none -z-10" />
-          <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-white/10 blur-3xl pointer-events-none -z-10" />
+          <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-black/15 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-white/10 blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
           {/* Breadcrumb */}
@@ -397,7 +389,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             </div>
           </div>
         </div>
-        </SonarGrid>
+        </KineticGrid>
       </section>
 
       {/* =========================================================================
