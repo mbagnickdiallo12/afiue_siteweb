@@ -719,39 +719,42 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               })}
               </div>
 
-              {/* Navigation / Pagination au-delà de 6 formations */}
-              {totalPages > 1 && (
-                <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <p className="text-xs text-slate-500 font-medium">
-                    Affichage{" "}
-                    <span className="font-bold text-slate-900">
-                      {(safePage - 1) * ITEMS_PER_PAGE + 1}–
-                      {Math.min(
-                        safePage * ITEMS_PER_PAGE,
-                        filteredPrograms.length
-                      )}
-                    </span>{" "}
-                    sur{" "}
-                    <span className="font-bold text-slate-900">
-                      {filteredPrograms.length}
-                    </span>{" "}
-                    formations
-                  </p>
+              {/* Navigation / Pagination (toujours visible, paginée par 6 formations) */}
+              <div className="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-slate-500">
+                  Affichage de{" "}
+                  <span className="font-bold text-slate-900">
+                    {(safePage - 1) * ITEMS_PER_PAGE + 1}
+                  </span>{" "}
+                  à{" "}
+                  <span className="font-bold text-slate-900">
+                    {Math.min(
+                      safePage * ITEMS_PER_PAGE,
+                      filteredPrograms.length
+                    )}
+                  </span>{" "}
+                  sur{" "}
+                  <span className="font-bold text-slate-900">
+                    {filteredPrograms.length}
+                  </span>{" "}
+                  formation{filteredPrograms.length > 1 ? "s" : ""}
+                </p>
 
-                  <nav
-                    aria-label="Pagination du catalogue IRC"
-                    className="flex items-center gap-1.5"
+                <nav
+                  aria-label="Pagination du catalogue IRC"
+                  className="flex items-center gap-2"
+                >
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => handlePageChange(safePage - 1)}
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-afi-red disabled:text-slate-400 disabled:pointer-events-none transition-colors"
                   >
-                    <button
-                      type="button"
-                      disabled={safePage <= 1}
-                      onClick={() => handlePageChange(safePage - 1)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#191D38] hover:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      <span>Précédent</span>
-                    </button>
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Précédent</span>
+                  </button>
 
+                  <div className="flex items-center gap-1">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                       (page) => (
                         <button
@@ -759,29 +762,29 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                           type="button"
                           onClick={() => handlePageChange(page)}
                           aria-current={page === safePage ? "page" : undefined}
-                          className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors ${
+                          className={`w-9 h-9 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
                             page === safePage
-                              ? "bg-[#191D38] text-white"
-                              : "bg-white border border-slate-200 text-slate-700 hover:border-slate-300 hover:text-slate-950"
+                              ? "bg-afi-red text-white shadow-xs"
+                              : "text-slate-700 hover:text-afi-red"
                           }`}
                         >
                           {page}
                         </button>
                       )
                     )}
+                  </div>
 
-                    <button
-                      type="button"
-                      disabled={safePage >= totalPages}
-                      onClick={() => handlePageChange(safePage + 1)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#191D38] hover:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
-                    >
-                      <span>Suivant</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </nav>
-                </div>
-              )}
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => handlePageChange(safePage + 1)}
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-afi-red disabled:text-slate-400 disabled:pointer-events-none transition-colors"
+                  >
+                    <span>Suivant</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </nav>
+              </div>
             </div>
           )}
         </div>
