@@ -297,34 +297,34 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   return (
     <div className="bg-[#F4F5F7] min-h-screen text-[#2B3137] selection:bg-[#B02016] selection:text-white">
       {/* =========================================================================
-          1. HERO INSTITUTIONNEL IRC (Charte IRC : Rouge & Gris Business)
+          1. HERO INSTITUTIONNEL IRC (Fond Rouge IRC & Accents Gris Business)
           ========================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#181C20] via-[#252B31] to-[#343A40] text-white pt-32 sm:pt-40 pb-16 sm:pb-20">
-        <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-[#495057]/25 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-[#B02016]/15 blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#7A130C] via-[#9E1B12] to-[#B02016] text-white pt-32 sm:pt-40 pb-16 sm:pb-20">
+        <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-black/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-white/10 blur-3xl pointer-events-none" />
 
         <DotPattern
           cx={1}
           cy={1}
           cr={1}
-          className="fill-white/15 [mask-image:radial-gradient(650px_circle_at_center,white,transparent)]"
+          className="fill-white/20 [mask-image:radial-gradient(650px_circle_at_center,white,transparent)]"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
           {/* Breadcrumb */}
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-400">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-white/75">
             <Link href="/" className="hover:text-white transition-colors">
               Accueil
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-500" />
+            <ChevronRight className="w-3.5 h-3.5 text-white/50" />
             <Link
               href="/executive-education"
               className="hover:text-white transition-colors"
             >
               Executive Education
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-500" />
-            <span className="text-[#E04F44]">IRC</span>
+            <ChevronRight className="w-3.5 h-3.5 text-white/50" />
+            <span className="text-white font-bold">IRC</span>
           </div>
 
           {/* Logo Officiel IRC sur cartouche blanc pur */}
@@ -345,7 +345,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
               {settings.tagline}
             </h1>
-            <p className="text-neutral-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-3xl">
+            <p className="text-white/90 text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-3xl">
               {settings.intro_text}
             </p>
           </div>
@@ -354,10 +354,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#services"
-              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#B02016] hover:bg-[#911910] text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-lg active:scale-95 group"
+              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-white hover:bg-neutral-100 text-[#1E2429] text-xs sm:text-sm font-bold tracking-wide transition-all shadow-lg active:scale-95 group"
             >
               <span>Découvrir nos services</span>
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#B02016] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#B02016] text-white flex items-center justify-center shrink-0">
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
@@ -365,24 +365,24 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             <button
               type="button"
               onClick={() => scrollToForm("demande_offre")}
-              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-white hover:bg-neutral-100 text-[#1E2429] text-xs sm:text-sm font-semibold tracking-wide shadow-md transition-all group"
+              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#2B3137] hover:bg-[#181C20] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-md transition-all group"
             >
               <span>Nous contacter</span>
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#2B3137] group-hover:bg-[#B02016] text-white flex items-center justify-center shrink-0 transition-colors">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#2B3137] flex items-center justify-center shrink-0 transition-colors">
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </button>
           </div>
 
           {/* Key Indicators Strip */}
-          <div className="pt-10 border-t border-white/15">
+          <div className="pt-10 border-t border-white/20">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {settings.stats.map((stat, idx) => (
                 <div key={idx} className="space-y-1">
                   <div className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight whitespace-nowrap">
                     {stat.value}
                   </div>
-                  <div className="text-xs text-neutral-400 font-medium">
+                  <div className="text-xs text-white/80 font-medium">
                     {stat.label}
                   </div>
                 </div>
