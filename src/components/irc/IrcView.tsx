@@ -242,43 +242,43 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   const publics = [
     {
       icon: Building2,
-      dotColor: "bg-afi-red",
+      dotColor: "bg-[#B02016]",
       title: "Directions Générales & DRH",
       desc: "Pilotage de la performance et développement durable des équipes.",
       image: "/images/formations/card-audit.jpg",
       kpiValue: "100%",
       kpiLabel: "Programmes alignés sur vos enjeux stratégiques",
-      kpiBg: "bg-[#191D38] text-white",
+      kpiBg: "bg-[#2B3137] text-white",
     },
     {
       icon: Users,
-      dotColor: "bg-[#191D38]",
+      dotColor: "bg-[#2B3137]",
       title: "Responsables Formation",
       desc: "Ingénierie, planification et évaluation des actions de formation.",
       image: "/images/formations/card-rh.jpg",
       kpiValue: "3FPT & ONFP",
       kpiLabel: "Appui complet au montage de vos financements",
-      kpiBg: "bg-afi-red text-white",
+      kpiBg: "bg-[#B02016] text-white",
     },
     {
       icon: Landmark,
-      dotColor: "bg-emerald-600",
+      dotColor: "bg-[#495057]",
       title: "Administrations & Public",
       desc: "Modernisation des compétences et conformité des établissements publics.",
       image: "/images/formations/master-strategie-manageriale-a-linternationale.jpg",
       kpiValue: "+30 ans",
       kpiLabel: "D'ancrage académique et institutionnel AFI-L'UE",
-      kpiBg: "bg-emerald-600 text-white",
+      kpiBg: "bg-[#495057] text-white",
     },
     {
       icon: Layers,
-      dotColor: "bg-amber-600",
+      dotColor: "bg-[#63696E]",
       title: "Organisations & Institutions",
       desc: "Structuration complète et pilotage annuel des plans de formation.",
       image: "/images/entreprises/carrieres-2.png",
       kpiValue: "24–48h",
       kpiLabel: "Pour un premier cadrage dédié avec nos experts",
-      kpiBg: "bg-[#191D38] text-white",
+      kpiBg: "bg-[#2B3137] text-white",
     },
   ];
 
@@ -295,13 +295,13 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-800 selection:bg-afi-red selection:text-white">
+    <div className="bg-[#F4F5F7] min-h-screen text-[#2B3137] selection:bg-[#B02016] selection:text-white">
       {/* =========================================================================
-          1. HERO INSTITUTIONNEL IRC (Dark Editorial, Charte AFI-L'UE)
+          1. HERO INSTITUTIONNEL IRC (Charte IRC : Rouge & Gris Business)
           ========================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B0F19] via-[#121A38] to-[#1B2754] text-white pt-32 sm:pt-40 pb-16 sm:pb-20">
-        <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-[#1E2E6B]/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-[#182559]/20 blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#181C20] via-[#252B31] to-[#343A40] text-white pt-32 sm:pt-40 pb-16 sm:pb-20">
+        <div className="absolute -top-24 right-1/4 w-[600px] h-[600px] rounded-full bg-[#495057]/25 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-12 w-[500px] h-[500px] rounded-full bg-[#B02016]/15 blur-3xl pointer-events-none" />
 
         <DotPattern
           cx={1}
@@ -312,29 +312,40 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
           {/* Breadcrumb */}
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-400">
             <Link href="/" className="hover:text-white transition-colors">
               Accueil
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+            <ChevronRight className="w-3.5 h-3.5 text-neutral-500" />
             <Link
               href="/executive-education"
               className="hover:text-white transition-colors"
             >
               Executive Education
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-            <span className="text-afi-red">IRC</span>
+            <ChevronRight className="w-3.5 h-3.5 text-neutral-500" />
+            <span className="text-[#E04F44]">IRC</span>
+          </div>
+
+          {/* Logo Officiel IRC sur cartouche blanc pur */}
+          <div className="pt-1">
+            <div className="inline-flex items-center bg-white rounded-2xl px-4 py-2.5 shadow-lg">
+              <Image
+                src="/images/irc/logo-irc.png"
+                alt="IRC — Institut International de Renforcement de Capacités"
+                width={200}
+                height={92}
+                priority
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
+            </div>
           </div>
 
           <div className="max-w-4xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-afi-red">
-              Institut International de Renforcement de Capacités
-            </p>
             <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
               {settings.tagline}
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-3xl">
+            <p className="text-neutral-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-3xl">
               {settings.intro_text}
             </p>
           </div>
@@ -343,10 +354,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#services"
-              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-afi-red hover:bg-red-700 text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-lg active:scale-95 group"
+              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#B02016] hover:bg-[#911910] text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-lg active:scale-95 group"
             >
               <span>Découvrir nos services</span>
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-afi-red flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#B02016] flex items-center justify-center shrink-0">
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
@@ -354,24 +365,24 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             <button
               type="button"
               onClick={() => scrollToForm("demande_offre")}
-              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 text-xs sm:text-sm font-semibold tracking-wide shadow-md transition-all group"
+              className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-white hover:bg-neutral-100 text-[#1E2429] text-xs sm:text-sm font-semibold tracking-wide shadow-md transition-all group"
             >
               <span>Nous contacter</span>
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#191D38] group-hover:bg-afi-red text-white flex items-center justify-center shrink-0 transition-colors">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#2B3137] group-hover:bg-[#B02016] text-white flex items-center justify-center shrink-0 transition-colors">
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </button>
           </div>
 
           {/* Key Indicators Strip */}
-          <div className="pt-10 border-t border-white/10">
+          <div className="pt-10 border-t border-white/15">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {settings.stats.map((stat, idx) => (
                 <div key={idx} className="space-y-1">
                   <div className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight whitespace-nowrap">
                     {stat.value}
                   </div>
-                  <div className="text-xs text-slate-400 font-medium">
+                  <div className="text-xs text-neutral-400 font-medium">
                     {stat.label}
                   </div>
                 </div>
@@ -389,7 +400,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12"
       >
         <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
             Nos Pôles d&apos;Expertise
           </span>
           <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
@@ -405,7 +416,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-7">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <BriefcaseBusiness className="w-7 h-7 text-afi-red" />
+                <BriefcaseBusiness className="w-7 h-7 text-[#B02016]" />
                 <span className="font-mono text-xs font-bold text-slate-400">
                   SERVICE 01
                 </span>
@@ -431,7 +442,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     key={idx}
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-afi-red shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#B02016] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -442,7 +453,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               <button
                 type="button"
                 onClick={() => scrollToForm("demande_offre")}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 hover:text-afi-red transition-colors group"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 hover:text-[#B02016] transition-colors group"
               >
                 <span>Demander une offre</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -454,7 +465,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-7">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <ClipboardList className="w-7 h-7 text-[#191D38]" />
+                <ClipboardList className="w-7 h-7 text-[#2B3137]" />
                 <span className="font-mono text-xs font-bold text-slate-400">
                   SERVICE 02
                 </span>
@@ -480,7 +491,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     key={idx}
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#191D38] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#2B3137] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -491,7 +502,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               <button
                 type="button"
                 onClick={() => scrollToForm("accompagnement_plan")}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 hover:text-afi-red transition-colors group"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 hover:text-[#B02016] transition-colors group"
               >
                 <span>Demander un accompagnement</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -511,7 +522,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
                 Catalogue IRC
               </span>
               <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
@@ -535,7 +546,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   }}
                   aria-label="Rechercher une formation ou un séminaire"
                   placeholder="Rechercher une formation..."
-                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#191D38] transition-colors"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#2B3137] transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -560,7 +571,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     setCurrentPage(1);
                   }}
                   aria-label="Filtrer par domaine"
-                  className="w-full sm:w-auto appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#191D38] cursor-pointer"
+                  className="w-full sm:w-auto appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2B3137] cursor-pointer"
                 >
                   <option value="all">Tous les domaines d&apos;expertise</option>
                   {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key) => (
@@ -584,7 +595,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               }}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 selectedType === "all"
-                  ? "bg-[#191D38] text-white"
+                  ? "bg-[#2B3137] text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -603,7 +614,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                     selectedType === key
-                      ? "bg-afi-red text-white"
+                      ? "bg-[#B02016] text-white"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -627,7 +638,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   setSearchQuery("");
                   setCurrentPage(1);
                 }}
-                className="text-xs font-bold text-afi-red hover:underline"
+                className="text-xs font-bold text-[#B02016] hover:underline"
               >
                 Réinitialiser les filtres
               </button>
@@ -655,8 +666,8 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-[#191D38]/25 to-transparent pointer-events-none" />
-                        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#0B0F19] text-white text-[10px] font-bold tracking-wider uppercase">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#181C20]/80 via-[#2B3137]/25 to-transparent pointer-events-none" />
+                        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#181C20] text-white text-[10px] font-bold tracking-wider uppercase">
                           {IRC_PROGRAM_TYPES[program.type]?.shortLabel ||
                             program.type}
                         </div>
@@ -664,7 +675,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
                       {/* Infos principales simples */}
                       <div className="pt-4 px-1 flex-1 flex flex-col">
-                        <h3 className="font-heading font-black text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors line-clamp-2 leading-snug mb-2">
+                        <h3 className="font-heading font-black text-base sm:text-lg text-slate-900 group-hover:text-[#B02016] transition-colors line-clamp-2 leading-snug mb-2">
                           <button
                             type="button"
                             onClick={() => setDetailProgram(program)}
@@ -695,7 +706,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                       <button
                         type="button"
                         onClick={() => setDetailProgram(program)}
-                        className="text-xs font-semibold text-slate-600 hover:text-afi-red inline-flex items-center gap-1 transition-colors"
+                        className="text-xs font-semibold text-slate-600 hover:text-[#B02016] inline-flex items-center gap-1 transition-colors"
                       >
                         <span>Détails</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -706,10 +717,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                         onClick={() =>
                           scrollToForm("inscription_session", program)
                         }
-                        className="inline-flex items-center justify-between gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-afi-red hover:bg-[#191D38] text-white text-xs font-bold tracking-wide transition-all group/btn"
+                        className="inline-flex items-center justify-between gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#B02016] hover:bg-[#2B3137] text-white text-xs font-bold tracking-wide transition-all group/btn"
                       >
                         <span>S&apos;inscrire</span>
-                        <span className="w-7 h-7 rounded-full bg-white text-afi-red group-hover/btn:text-[#191D38] flex items-center justify-center shrink-0 transition-colors">
+                        <span className="w-7 h-7 rounded-full bg-white text-[#B02016] group-hover/btn:text-[#2B3137] flex items-center justify-center shrink-0 transition-colors">
                           <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                         </span>
                       </button>
@@ -748,7 +759,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => handlePageChange(safePage - 1)}
-                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-afi-red disabled:text-slate-400 disabled:pointer-events-none transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#B02016] disabled:text-slate-400 disabled:pointer-events-none transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Précédent</span>
@@ -764,8 +775,8 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                           aria-current={page === safePage ? "page" : undefined}
                           className={`w-9 h-9 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
                             page === safePage
-                              ? "bg-afi-red text-white shadow-xs"
-                              : "text-slate-700 hover:text-afi-red"
+                              ? "bg-[#B02016] text-white shadow-xs"
+                              : "text-slate-700 hover:text-[#B02016]"
                           }`}
                         >
                           {page}
@@ -778,7 +789,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     type="button"
                     disabled={safePage >= totalPages}
                     onClick={() => handlePageChange(safePage + 1)}
-                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-afi-red disabled:text-slate-400 disabled:pointer-events-none transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#B02016] disabled:text-slate-400 disabled:pointer-events-none transition-colors"
                   >
                     <span>Suivant</span>
                     <ChevronRight className="w-4 h-4" />
@@ -796,7 +807,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
         <div className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
               Champs d&apos;Intervention
             </span>
             <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
@@ -816,32 +827,32 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   key={key}
                   type="button"
                   onClick={() => focusCatalogByDomain(key)}
-                  className="group text-left bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#191D38] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6"
+                  className="group text-left bg-white rounded-3xl p-7 border border-slate-200/90 hover:border-[#2B3137] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6"
                 >
                   {/* Haut : Grande icône mise en valeur (100% opaque) + numéro éditorial */}
                   <div className="flex items-start justify-between gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-[#191D38] group-hover:bg-afi-red text-white flex items-center justify-center shrink-0 shadow-md transition-all duration-300 group-hover:scale-105">
+                    <div className="w-14 h-14 rounded-2xl bg-[#2B3137] group-hover:bg-[#B02016] text-white flex items-center justify-center shrink-0 shadow-md transition-all duration-300 group-hover:scale-105">
                       <Icon className="w-7 h-7" />
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="font-heading font-black text-2xl sm:text-3xl text-slate-200 group-hover:text-afi-red transition-colors leading-none">
+                      <span className="font-heading font-black text-2xl sm:text-3xl text-slate-200 group-hover:text-[#B02016] transition-colors leading-none">
                         0{idx + 1}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-afi-red shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#B02016] shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
 
                   {/* Bas : Titre + description + filet d'accent dynamique */}
                   <div className="space-y-2.5">
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-afi-red transition-colors leading-snug">
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#B02016] transition-colors leading-snug">
                       {domain.label}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {domain.description}
                     </p>
                     <div className="pt-2">
-                      <span className="block h-0.5 w-8 group-hover:w-16 bg-afi-red rounded-full transition-all duration-300" />
+                      <span className="block h-0.5 w-8 group-hover:w-16 bg-[#B02016] rounded-full transition-all duration-300" />
                     </div>
                   </div>
                 </button>
@@ -857,7 +868,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           {/* Colonne gauche : Titre + 4 cartes-pilules interactives */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2.5">
-              <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
                 Publics Prioritaires
               </span>
               <h3 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
@@ -879,7 +890,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     onMouseEnter={() => setActivePublicIndex(idx)}
                     className={`w-full text-left flex items-center gap-4 px-5 py-4 rounded-2xl sm:rounded-full border transition-all duration-200 ${
                       isActive
-                        ? "bg-white border-[#191D38] shadow-md translate-x-1"
+                        ? "bg-white border-[#2B3137] shadow-md translate-x-1"
                         : "bg-white border-slate-200/80 hover:border-slate-300"
                     }`}
                   >
@@ -897,7 +908,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 transition-all ${
                         isActive
-                          ? "text-afi-red translate-x-0.5"
+                          ? "text-[#B02016] translate-x-0.5"
                           : "text-slate-300"
                       }`}
                     />
@@ -926,7 +937,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#181C20]/55 via-transparent to-transparent" />
                 </motion.div>
               </AnimatePresence>
 
@@ -967,7 +978,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           {/* En-tête centré Mission & Vision */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
               Mission, Vision &amp; Engagements
             </span>
             <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
@@ -999,12 +1010,12 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181C20]/80 via-transparent to-transparent" />
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute bottom-4 left-4 right-4 z-10 bg-[#191D38] text-white rounded-2xl px-4 py-3">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-afi-red">
+                <div className="absolute bottom-4 left-4 right-4 z-10 bg-[#2B3137] text-white rounded-2xl px-4 py-3">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#B02016]">
                     {activeEngagement.tag}
                   </div>
                   <p className="text-xs font-semibold text-white mt-0.5">
@@ -1032,7 +1043,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   >
                     <span
                       className={`font-heading font-black text-3xl sm:text-4xl leading-none shrink-0 transition-colors ${
-                        isActive ? "text-afi-red" : "text-slate-300"
+                        isActive ? "text-[#B02016]" : "text-slate-300"
                       }`}
                     >
                       {val.number}
@@ -1056,10 +1067,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <button
                   type="button"
                   onClick={() => scrollToForm("accompagnement_plan")}
-                  className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#191D38] hover:bg-afi-red text-white text-xs sm:text-sm font-bold tracking-wide transition-colors group"
+                  className="inline-flex items-center justify-between gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#2B3137] hover:bg-[#B02016] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors group"
                 >
                   <span>Parler de votre plan de formation</span>
-                  <span className="w-8 h-8 rounded-full bg-white text-[#191D38] group-hover:text-afi-red flex items-center justify-center shrink-0 transition-colors">
+                  <span className="w-8 h-8 rounded-full bg-white text-[#2B3137] group-hover:text-[#B02016] flex items-center justify-center shrink-0 transition-colors">
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>
@@ -1126,7 +1137,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           {/* Left Info avec visuel éditorial */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-afi-red">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#B02016]">
                 Parlons-en
               </span>
               <h2 className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
@@ -1140,26 +1151,26 @@ export function IrcView({ programs, settings }: IrcViewProps) {
             <div className="space-y-3 pt-2 text-sm text-slate-700">
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-3 hover:text-afi-red transition-colors"
+                className="flex items-center gap-3 hover:text-[#B02016] transition-colors"
               >
-                <Phone className="w-4 h-4 text-afi-red shrink-0" />
+                <Phone className="w-4 h-4 text-[#B02016] shrink-0" />
                 <span className="font-mono font-semibold">{settings.phone}</span>
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="flex items-center gap-3 hover:text-afi-red transition-colors"
+                className="flex items-center gap-3 hover:text-[#B02016] transition-colors"
               >
-                <Mail className="w-4 h-4 text-afi-red shrink-0" />
+                <Mail className="w-4 h-4 text-[#B02016] shrink-0" />
                 <span>{settings.email}</span>
               </a>
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-afi-red shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#B02016] shrink-0 mt-1" />
                 <span>{settings.address}</span>
               </div>
             </div>
 
             <div className="pt-2 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#B02016] shrink-0" />
               <span>Réponse dédiée sous 24 à 48h ouvrées par l&apos;équipe IRC.</span>
             </div>
           </div>
@@ -1178,7 +1189,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(null)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#191D38] text-white text-xs font-bold hover:bg-afi-red transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2B3137] text-white text-xs font-bold hover:bg-[#B02016] transition-colors"
                 >
                   Envoyer une autre demande
                 </button>
@@ -1207,7 +1218,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                       onClick={() => setRequestType(opt.value)}
                       className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all ${
                         requestType === opt.value
-                          ? "bg-[#191D38] text-white border-[#191D38]"
+                          ? "bg-[#2B3137] text-white border-[#2B3137]"
                           : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
                       }`}
                     >
@@ -1222,7 +1233,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                       aria-label="Formation ou séminaire concerné"
                       value={selectedProgramId}
                       onChange={(e) => setSelectedProgramId(e.target.value)}
-                      className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-[#191D38] ${
+                      className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-[#2B3137] ${
                         selectedProgramId ? "text-slate-900" : "text-slate-400"
                       }`}
                     >
@@ -1244,7 +1255,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={organizationName}
                   onChange={(e) => setOrganizationName(e.target.value)}
                   placeholder="Entreprise / Organisation *"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <input
@@ -1254,7 +1265,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Nom & Prénom *"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <input
@@ -1263,7 +1274,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={contactRole}
                   onChange={(e) => setContactRole(e.target.value)}
                   placeholder="Fonction / Poste (ex: DRH, Responsable Formation)"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <input
@@ -1273,7 +1284,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Téléphone *"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <input
@@ -1283,7 +1294,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="E-mail professionnel *"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <input
@@ -1292,7 +1303,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={participantsCount}
                   onChange={(e) => setParticipantsCount(e.target.value)}
                   placeholder="Effectif estimé (ex: 10 à 15 personnes)"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137]"
                 />
 
                 <div className="relative">
@@ -1300,7 +1311,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     aria-label="Financement envisagé"
                     value={financingInterest}
                     onChange={(e) => setFinancingInterest(e.target.value)}
-                    className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#191D38] ${
+                    className={`w-full appearance-none pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#2B3137] ${
                       financingInterest ? "text-slate-900" : "text-slate-400"
                     }`}
                   >
@@ -1320,11 +1331,11 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Précisez votre besoin * (thématiques, période, objectifs ou contexte de votre plan de formation...)"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#191D38] resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B3137] resize-none"
                 />
 
                 {submitError && (
-                  <p className="text-xs font-semibold text-afi-red">
+                  <p className="text-xs font-semibold text-[#B02016]">
                     {submitError}
                   </p>
                 )}
@@ -1332,7 +1343,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-afi-red hover:bg-red-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold tracking-wide transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#B02016] hover:bg-[#911910] disabled:opacity-60 text-white text-xs sm:text-sm font-bold tracking-wide transition-colors"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -1379,16 +1390,16 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   sizes="(max-width: 768px) 100vw, 768px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/50 to-[#0B0F19]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#181C20] via-[#181C20]/50 to-[#181C20]/20" />
 
                 {/* Badges haut gauche */}
                 <div className="absolute top-4 left-4 right-14 flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-afi-red text-white text-[10px] font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-[#B02016] text-white text-[10px] font-bold uppercase tracking-wider">
                     {IRC_PROGRAM_TYPES[detailProgram.type]?.label ||
                       detailProgram.type}
                   </span>
                   {detailProgram.financing_eligible && (
-                    <span className="px-3 py-1 rounded-full bg-[#191D38] text-white text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-[#2B3137] text-white text-[10px] font-bold uppercase tracking-wider">
                       {detailProgram.financing_eligible}
                     </span>
                   )}
@@ -1398,7 +1409,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <button
                   type="button"
                   onClick={() => setDetailProgram(null)}
-                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-slate-900 hover:bg-afi-red hover:text-white flex items-center justify-center shadow-lg transition-colors"
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-slate-900 hover:bg-[#B02016] hover:text-white flex items-center justify-center shadow-lg transition-colors"
                   aria-label="Fermer"
                 >
                   <X className="w-4 h-4" />
@@ -1421,7 +1432,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-slate-200/80">
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Clock className="w-3.5 h-3.5 text-afi-red" />
+                      <Clock className="w-3.5 h-3.5 text-[#B02016]" />
                       <span>Durée &amp; Format</span>
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-slate-900">
@@ -1434,7 +1445,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Calendar className="w-3.5 h-3.5 text-afi-red" />
+                      <Calendar className="w-3.5 h-3.5 text-[#B02016]" />
                       <span>Calendrier</span>
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-slate-900">
@@ -1444,7 +1455,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <MapPin className="w-3.5 h-3.5 text-afi-red" />
+                      <MapPin className="w-3.5 h-3.5 text-[#B02016]" />
                       <span>Lieu</span>
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-slate-900">
@@ -1454,14 +1465,14 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      <Award className="w-3.5 h-3.5 text-afi-red" />
+                      <Award className="w-3.5 h-3.5 text-[#B02016]" />
                       <span>Tarif &amp; Financement</span>
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-slate-900">
                       {detailProgram.price_label || "Sur devis"}
                     </p>
                     {detailProgram.financing_eligible && (
-                      <p className="text-[11px] font-semibold text-emerald-700">
+                      <p className="text-[11px] font-semibold text-[#495057]">
                         {detailProgram.financing_eligible}
                       </p>
                     )}
@@ -1491,7 +1502,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                             key={idx}
                             className="flex items-start gap-2.5 text-sm text-slate-700"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-afi-red shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#B02016] shrink-0 mt-0.5" />
                             <span>{obj}</span>
                           </li>
                         ))}
@@ -1501,7 +1512,7 @@ export function IrcView({ programs, settings }: IrcViewProps) {
 
                 {/* Public cible */}
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                  <Users className="w-4 h-4 text-[#191D38] shrink-0 mt-0.5" />
+                  <Users className="w-4 h-4 text-[#2B3137] shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       Public cible
@@ -1529,10 +1540,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                     setDetailProgram(null);
                     scrollToForm("inscription_session", prog);
                   }}
-                  className="inline-flex items-center justify-between gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-afi-red hover:bg-[#191D38] text-white text-xs font-bold tracking-wide transition-colors group"
+                  className="inline-flex items-center justify-between gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-[#B02016] hover:bg-[#2B3137] text-white text-xs font-bold tracking-wide transition-colors group"
                 >
                   <span>Demander cette session / S&apos;inscrire</span>
-                  <span className="w-7 h-7 rounded-full bg-white text-afi-red group-hover:text-[#191D38] flex items-center justify-center shrink-0 transition-colors">
+                  <span className="w-7 h-7 rounded-full bg-white text-[#B02016] group-hover:text-[#2B3137] flex items-center justify-center shrink-0 transition-colors">
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>
