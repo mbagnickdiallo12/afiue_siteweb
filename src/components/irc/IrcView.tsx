@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ChevronLeft,
   ChevronRight,
   ChevronDown,
   ArrowUpRight,
@@ -12,6 +13,8 @@ import {
   CheckCircle2,
   BriefcaseBusiness,
   ClipboardList,
+  Clock,
+  Calendar,
   MapPin,
   Building2,
   Users,
@@ -22,6 +25,8 @@ import {
   Mail,
   Send,
   X,
+  Search,
+  Award,
   TrendingUp,
   Compass,
   Scale,
@@ -59,9 +64,13 @@ const DOMAIN_ICONS: Record<
   plan_formation: ClipboardList,
 };
 
+const ITEMS_PER_PAGE = 6;
+
 export function IrcView({ programs, settings }: IrcViewProps) {
   const [selectedType, setSelectedType] = useState<IrcProgramType | "all">("all");
   const [selectedDomain, setSelectedDomain] = useState<IrcDomainKey | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [detailProgram, setDetailProgram] = useState<IrcProgram | null>(null);
   const [activePublicIndex, setActivePublicIndex] = useState(0);
   const [activeEngagementIndex, setActiveEngagementIndex] = useState(0);
@@ -82,13 +91,56 @@ export function IrcView({ programs, settings }: IrcViewProps) {
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
 
   const filteredPrograms = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return programs.filter((prog) => {
       const matchType = selectedType === "all" || prog.type === selectedType;
       const matchDomain =
         selectedDomain === "all" || prog.domain === selectedDomain;
-      return matchType && matchDomain;
+      const matchQuery =
+        !q ||
+        prog.title.toLowerCase().includes(q) ||
+        prog.short_summary.toLowerCase().includes(q) ||
+        prog.description.toLowerCase().includes(q) ||
+        prog.target_audience.toLowerCase().includes(q) ||
+        IRC_DOMAINS[prog.domain]?.label.toLowerCase().includes(q) ||
+        IRC_PROGRAM_TYPES[prog.type]?.label.toLowerCase().includes(q);
+      return matchType && matchDomain && matchQuery;
     });
-  }, [programs, selectedType, selectedDomain]);
+  }, [programs, selectedType, selectedDomain, searchQuery]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPrograms.length / ITEMS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedPrograms = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return filteredPrograms.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredPrograms, safePage]);
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(next);
+    const el = document.getElementById("catalogue");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  useEffect(() => {
+    if (!detailProgram) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDetailProgram(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [detailProgram]);
 
   const scrollToForm = (
     type: IrcRequestType,
@@ -470,24 +522,55 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               </p>
             </div>
 
-            {/* Domain Select */}
-            <div className="relative inline-flex items-center">
-              <select
-                value={selectedDomain}
-                onChange={(e) =>
-                  setSelectedDomain(e.target.value as IrcDomainKey | "all")
-                }
-                aria-label="Filtrer par domaine"
-                className="appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#191D38] cursor-pointer"
-              >
-                <option value="all">Tous les domaines d&apos;expertise</option>
-                {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key) => (
-                  <option key={key} value={key}>
-                    {IRC_DOMAINS[key].shortLabel}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-4 h-4 text-slate-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+            {/* Search Bar + Domain Select */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+              <div className="relative flex-1 sm:w-64">
+                <Search className="w-4 h-4 text-slate-400 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  aria-label="Rechercher une formation ou un séminaire"
+                  placeholder="Rechercher une formation..."
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#191D38] transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setCurrentPage(1);
+                    }}
+                    aria-label="Effacer la recherche"
+                    className="p-1 text-slate-400 hover:text-slate-700 absolute right-2.5 top-1/2 -translate-y-1/2"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="relative inline-flex items-center">
+                <select
+                  value={selectedDomain}
+                  onChange={(e) => {
+                    setSelectedDomain(e.target.value as IrcDomainKey | "all");
+                    setCurrentPage(1);
+                  }}
+                  aria-label="Filtrer par domaine"
+                  className="w-full sm:w-auto appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#191D38] cursor-pointer"
+                >
+                  <option value="all">Tous les domaines d&apos;expertise</option>
+                  {(Object.keys(IRC_DOMAINS) as IrcDomainKey[]).map((key) => (
+                    <option key={key} value={key}>
+                      {IRC_DOMAINS[key].shortLabel}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+              </div>
             </div>
           </div>
 
@@ -495,7 +578,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setSelectedType("all")}
+              onClick={() => {
+                setSelectedType("all");
+                setCurrentPage(1);
+              }}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 selectedType === "all"
                   ? "bg-[#191D38] text-white"
@@ -511,7 +597,10 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setSelectedType(key)}
+                  onClick={() => {
+                    setSelectedType(key);
+                    setCurrentPage(1);
+                  }}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                     selectedType === key
                       ? "bg-afi-red text-white"
@@ -528,13 +617,15 @@ export function IrcView({ programs, settings }: IrcViewProps) {
           {filteredPrograms.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 p-10 text-center space-y-3 bg-slate-50">
               <p className="text-sm font-semibold text-slate-700">
-                Aucune session ne correspond à ce filtre actuellement.
+                Aucune session ne correspond à votre recherche actuellement.
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedType("all");
                   setSelectedDomain("all");
+                  setSearchQuery("");
+                  setCurrentPage(1);
                 }}
                 className="text-xs font-bold text-afi-red hover:underline"
               >
@@ -542,8 +633,9 @@ export function IrcView({ programs, settings }: IrcViewProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPrograms.map((program) => {
+            <div className="space-y-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {paginatedPrograms.map((program) => {
                 const imageUrl =
                   program.image_url ||
                   IRC_DOMAIN_DEFAULT_IMAGES[program.domain] ||
@@ -625,6 +717,71 @@ export function IrcView({ programs, settings }: IrcViewProps) {
                   </article>
                 );
               })}
+              </div>
+
+              {/* Navigation / Pagination au-delà de 6 formations */}
+              {totalPages > 1 && (
+                <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <p className="text-xs text-slate-500 font-medium">
+                    Affichage{" "}
+                    <span className="font-bold text-slate-900">
+                      {(safePage - 1) * ITEMS_PER_PAGE + 1}–
+                      {Math.min(
+                        safePage * ITEMS_PER_PAGE,
+                        filteredPrograms.length
+                      )}
+                    </span>{" "}
+                    sur{" "}
+                    <span className="font-bold text-slate-900">
+                      {filteredPrograms.length}
+                    </span>{" "}
+                    formations
+                  </p>
+
+                  <nav
+                    aria-label="Pagination du catalogue IRC"
+                    className="flex items-center gap-1.5"
+                  >
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => handlePageChange(safePage - 1)}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#191D38] hover:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <span>Précédent</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (page) => (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(page)}
+                          aria-current={page === safePage ? "page" : undefined}
+                          className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors ${
+                            page === safePage
+                              ? "bg-[#191D38] text-white"
+                              : "bg-white border border-slate-200 text-slate-700 hover:border-slate-300 hover:text-slate-950"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      )
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() => handlePageChange(safePage + 1)}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#191D38] hover:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    >
+                      <span>Suivant</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </nav>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -1186,109 +1343,201 @@ export function IrcView({ programs, settings }: IrcViewProps) {
       </section>
 
       {/* =========================================================================
-          MODALE DÉTAIL PROGRAMME
+          MODALE DÉTAIL PROGRAMME (Aperçu Visuel Complet)
           ========================================================================= */}
-      {detailProgram && (
-        <div
-          className="fixed inset-0 z-[90] bg-slate-950/60 flex items-center justify-center p-4"
-          onClick={() => setDetailProgram(null)}
-        >
-          <div
-            className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {detailProgram && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setDetailProgram(null)}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-afi-red">
-                  {IRC_PROGRAM_TYPES[detailProgram.type]?.label}
-                </span>
-                <h3 className="font-heading font-black text-xl sm:text-2xl text-slate-900">
-                  {detailProgram.title}
-                </h3>
-                <p className="text-xs font-semibold text-slate-500">
-                  {IRC_DOMAINS[detailProgram.domain]?.label}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDetailProgram(null)}
-                className="p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-                aria-label="Fermer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+              className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Bannière image plein cadre */}
+              <div className="relative h-52 sm:h-64 w-full bg-slate-900 shrink-0">
+                <Image
+                  src={
+                    detailProgram.image_url ||
+                    IRC_DOMAIN_DEFAULT_IMAGES[detailProgram.domain] ||
+                    "/images/formations/card-rh.jpg"
+                  }
+                  alt={detailProgram.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/50 to-[#0B0F19]/20" />
 
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {detailProgram.description || detailProgram.short_summary}
-            </p>
-
-            {detailProgram.objectives && detailProgram.objectives.length > 0 && (
-              <div className="space-y-2.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Objectifs opérationnels
-                </h4>
-                <ul className="space-y-2">
-                  {detailProgram.objectives.map((obj, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-sm text-slate-700"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-afi-red shrink-0 mt-0.5" />
-                      <span>{obj}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
-              <div>
-                <span className="font-bold text-slate-900">Public cible : </span>
-                {detailProgram.target_audience}
-              </div>
-              <div>
-                <span className="font-bold text-slate-900">Durée &amp; Format : </span>
-                {detailProgram.duration} · {IRC_FORMATS[detailProgram.format]}
-              </div>
-              {detailProgram.next_date && (
-                <div>
-                  <span className="font-bold text-slate-900">Calendrier : </span>
-                  {detailProgram.next_date}
+                {/* Badges haut gauche */}
+                <div className="absolute top-4 left-4 right-14 flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-afi-red text-white text-[10px] font-bold uppercase tracking-wider">
+                    {IRC_PROGRAM_TYPES[detailProgram.type]?.label ||
+                      detailProgram.type}
+                  </span>
+                  {detailProgram.financing_eligible && (
+                    <span className="px-3 py-1 rounded-full bg-[#191D38] text-white text-[10px] font-bold uppercase tracking-wider">
+                      {detailProgram.financing_eligible}
+                    </span>
+                  )}
                 </div>
-              )}
-              {detailProgram.financing_eligible && (
-                <div>
-                  <span className="font-bold text-slate-900">Financement : </span>
-                  {detailProgram.financing_eligible}
-                </div>
-              )}
-            </div>
 
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setDetailProgram(null)}
-                className="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
-              >
-                Fermer
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const prog = detailProgram;
-                  setDetailProgram(null);
-                  scrollToForm("inscription_session", prog);
-                }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-afi-red hover:bg-red-700 text-white text-xs font-bold transition-colors"
-              >
-                <span>Demander cette session / S&apos;inscrire</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                {/* Bouton fermer haut droite */}
+                <button
+                  type="button"
+                  onClick={() => setDetailProgram(null)}
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-slate-900 hover:bg-afi-red hover:text-white flex items-center justify-center shadow-lg transition-colors"
+                  aria-label="Fermer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                {/* Titre & Domaine sur le bas de la bannière */}
+                <div className="absolute bottom-5 left-6 right-6 space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-300">
+                    {IRC_DOMAINS[detailProgram.domain]?.label}
+                  </p>
+                  <h3 className="font-heading font-black text-xl sm:text-2xl text-white leading-snug">
+                    {detailProgram.title}
+                  </h3>
+                </div>
+              </div>
+
+              {/* Corps défilant */}
+              <div className="overflow-y-auto p-6 sm:p-8 space-y-6">
+                {/* Bandeau d'informations pratiques */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <Clock className="w-3.5 h-3.5 text-afi-red" />
+                      <span>Durée &amp; Format</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900">
+                      {detailProgram.duration}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {IRC_FORMATS[detailProgram.format]}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <Calendar className="w-3.5 h-3.5 text-afi-red" />
+                      <span>Calendrier</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900">
+                      {detailProgram.next_date || "Sur demande"}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <MapPin className="w-3.5 h-3.5 text-afi-red" />
+                      <span>Lieu</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900">
+                      {detailProgram.location || "Dakar / Intra"}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <Award className="w-3.5 h-3.5 text-afi-red" />
+                      <span>Tarif &amp; Financement</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900">
+                      {detailProgram.price_label || "Sur devis"}
+                    </p>
+                    {detailProgram.financing_eligible && (
+                      <p className="text-[11px] font-semibold text-emerald-700">
+                        {detailProgram.financing_eligible}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Présentation */}
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Présentation du programme
+                  </h4>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {detailProgram.description || detailProgram.short_summary}
+                  </p>
+                </div>
+
+                {/* Objectifs opérationnels */}
+                {detailProgram.objectives &&
+                  detailProgram.objectives.length > 0 && (
+                    <div className="space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Objectifs opérationnels
+                      </h4>
+                      <ul className="space-y-2.5">
+                        {detailProgram.objectives.map((obj, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-afi-red shrink-0 mt-0.5" />
+                            <span>{obj}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                {/* Public cible */}
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                  <Users className="w-4 h-4 text-[#191D38] shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Public cible
+                    </div>
+                    <p className="text-xs sm:text-sm font-medium text-slate-800">
+                      {detailProgram.target_audience}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pied fixe de la modale */}
+              <div className="px-6 sm:px-8 py-4 border-t border-slate-200/80 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setDetailProgram(null)}
+                  className="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  Fermer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const prog = detailProgram;
+                    setDetailProgram(null);
+                    scrollToForm("inscription_session", prog);
+                  }}
+                  className="inline-flex items-center justify-between gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-afi-red hover:bg-[#191D38] text-white text-xs font-bold tracking-wide transition-colors group"
+                >
+                  <span>Demander cette session / S&apos;inscrire</span>
+                  <span className="w-7 h-7 rounded-full bg-white text-afi-red group-hover:text-[#191D38] flex items-center justify-center shrink-0 transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
