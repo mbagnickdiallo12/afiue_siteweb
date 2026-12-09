@@ -12,6 +12,9 @@ import {
   Calendar,
 } from "lucide-react";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { getActiveStudentLifeItems } from "@/lib/services/student-life.service";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Vie Étudiante | Communauté, Clubs & Événements | AFI-L'UE",
@@ -19,7 +22,9 @@ export const metadata: Metadata = {
     "Vous êtes nouveau à AFI-L’UE ? Vivez de nouvelles expériences et explorez vos centres d’intérêts ! Découvrez la vie étudiante, nos 26+ nationalités, clubs et événements.",
 };
 
-export default function VieEtudiantePage() {
+export default async function VieEtudiantePage() {
+  const dynamicStudentLife = await getActiveStudentLifeItems();
+
   const activitesPhares = [
     {
       date: "04 Juin 2026",
@@ -343,9 +348,22 @@ export default function VieEtudiantePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {galerie.map((item, idx) => (
+            {(dynamicStudentLife.length > 0
+              ? dynamicStudentLife.map((item) => ({
+                  id: item.id,
+                  title: item.title,
+                  tag: item.tag,
+                  image: item.image_url,
+                }))
+              : galerie.map((item, i) => ({
+                  id: `default-${i}`,
+                  title: item.title,
+                  tag: "",
+                  image: item.image,
+                }))
+            ).map((item) => (
               <div
-                key={idx}
+                key={item.id}
                 className="bg-slate-50 rounded-3xl border border-slate-200/80 overflow-hidden group hover:shadow-md transition-all duration-300"
               >
                 <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden">
@@ -357,7 +375,12 @@ export default function VieEtudiantePage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-4 text-center">
+                <div className="p-4 text-center space-y-1">
+                  {item.tag && (
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-afi-red">
+                      {item.tag}
+                    </span>
+                  )}
                   <h3 className="font-heading font-black text-xs sm:text-sm text-slate-900 tracking-wide uppercase">
                     {item.title}
                   </h3>

@@ -24,8 +24,8 @@ export async function POST(request: Request) {
       );
     }
     const saved = await saveStudentLifeItem(body);
-    revalidatePath("/");
-    revalidatePath("/vie-etudiante");
+    revalidatePath("/", "layout");
+    revalidatePath("/entreprises/vie-etudiante");
     revalidatePath("/admin/vie-etudiante");
     return NextResponse.json({ success: true, data: saved });
   } catch (error: any) {

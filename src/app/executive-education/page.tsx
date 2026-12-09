@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import { getFormations } from "@/lib/services/formations.service";
 import { ExecutiveEducationView } from "@/components/executive-education/ExecutiveEducationView";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Executive Education & Formation Continue | AFI-L'UE Dakar",
   description:
